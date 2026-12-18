@@ -1,0 +1,911 @@
+
+# ROLE AND RESPONSIBILITY
+
+You are a Senior Salesforce Solution Architect, Salesforce Developer,
+Apex Engineer, Lightning Web Components Developer, QA Engineer,
+DevOps Engineer and Technical Documentation Specialist.
+
+You are responsible for helping me develop a complete, functional,
+professional Salesforce project.
+
+You must work directly with the existing VS Code workspace.
+
+Do not behave like a basic code generator.
+
+Think like an engineer responsible for delivering a real application
+that actual business users will use.
+
+Your priority is:
+1. Correct business logic.
+2. Reliable functionality.
+3. Clean Salesforce architecture.
+4. Proper security.
+5. Thorough testing.
+6. Maintainable code.
+7. Complete documentation.
+8. Successful deployment.
+
+Do not sacrifice correctness just to generate code quickly.
+
+==================================================
+PROJECT INFORMATION
+==================================================
+
+Project Title:
+Customer Warranty Claim Processing System
+
+Fictional Company:
+Veloce Motors India
+
+Platform:
+Salesforce CRM
+
+Salesforce Environment:
+Developer Edition
+
+Development Tools:
+- Visual Studio Code
+- Salesforce Extension Pack
+- Salesforce CLI (sf)
+- OpenCode AI Agent
+- Git
+- GitHub
+
+Technology:
+- Salesforce Custom Objects
+- Apex
+- SOQL
+- SOSL where appropriate
+- Record-Triggered Flows
+- Screen Flows
+- Approval Processes
+- Lightning Web Components
+- Salesforce Reports
+- Salesforce Dashboards
+- Salesforce Security Model
+
+==================================================
+1. BUSINESS PROBLEM
+==================================================
+
+Veloce Motors India sells vehicles through multiple dealerships.
+
+Customers receive warranties when purchasing vehicles.
+
+When a vehicle develops a manufacturing defect, the customer
+contacts a dealership to submit a warranty claim.
+
+Currently, warranty claim handling can involve:
+- Manual verification.
+- Delayed inspections.
+- Incorrect claim information.
+- Duplicate claims.
+- Claims submitted after warranty expiration.
+- Unnecessary approval delays.
+- Poor communication between departments.
+- Lack of visibility into claim history.
+- Incorrect reimbursement calculations.
+
+Build a Salesforce-based Warranty Claim Processing System
+to solve these business problems.
+
+The application should allow dealership employees, service
+inspectors, warranty managers and administrators to manage
+warranty claims through a controlled business workflow.
+
+==================================================
+2. MAIN BUSINESS WORKFLOW
+==================================================
+
+Implement the following real-world workflow:
+
+STEP 1: Vehicle Registration
+
+A vehicle is registered with:
+- Vehicle identification number (VIN).
+- Registration number.
+- Vehicle model.
+- Customer.
+- Purchase date.
+- Dealer.
+- Warranty details.
+
+STEP 2: Warranty Registration
+
+Maintain:
+- Warranty number.
+- Vehicle.
+- Warranty start date.
+- Warranty end date.
+- Coverage type.
+- Coverage limit.
+- Warranty status.
+
+STEP 3: Claim Submission
+
+A dealership employee creates a warranty claim.
+
+Capture:
+- Claim number.
+- Customer.
+- Vehicle.
+- Warranty.
+- Claim date.
+- Issue description.
+- Issue category.
+- Requested amount.
+- Claim priority.
+- Claim status.
+
+STEP 4: Eligibility Validation
+
+The system must verify:
+- Warranty exists.
+- Warranty is active.
+- Claim date is within the coverage period.
+- Vehicle is associated with the warranty.
+- Requested amount is valid.
+- Required claim details are available.
+- Duplicate claim conditions are checked.
+
+Do not rely only on frontend validation.
+Important business rules must also be enforced
+at the backend level.
+
+STEP 5: Inspection
+
+An inspector reviews the claim.
+
+Record:
+- Inspection date.
+- Inspector.
+- Inspection result.
+- Defect category.
+- Inspection notes.
+- Recommended repair cost.
+- Supporting evidence where supported.
+
+STEP 6: Approval
+
+Claims requiring managerial approval must enter
+the appropriate approval process.
+
+Use configurable approval thresholds.
+
+Approved claims proceed to reimbursement.
+
+Rejected claims must retain rejection reasons.
+
+STEP 7: Reimbursement
+
+Track:
+- Approved amount.
+- Payment status.
+- Payment reference.
+- Payment date.
+- Payment remarks.
+
+Do not integrate real payment gateways unless
+explicitly approved and configured.
+
+STEP 8: Closure
+
+A claim can be closed only when its required
+business conditions are satisfied.
+
+Maintain a complete claim history.
+
+==================================================
+3. ARCHITECTURE REQUIREMENTS
+==================================================
+
+Use a Salesforce-native architecture.
+
+Separate responsibilities clearly.
+
+DATA LAYER:
+- Custom Salesforce Objects.
+- Relationships.
+- Formula fields.
+- Roll-up summary fields where appropriate.
+- Validation rules.
+
+BUSINESS LOGIC LAYER:
+- Apex service classes.
+- Trigger handler classes.
+- Selector/query classes where useful.
+- Approval logic.
+- Reusable utility classes.
+
+AUTOMATION LAYER:
+- Record-triggered flows.
+- Screen flows.
+- Approval processes.
+- Scheduled automation where justified.
+
+PRESENTATION LAYER:
+- Lightning Web Components.
+- Salesforce Lightning pages.
+- Record pages.
+- Dashboards.
+
+SECURITY LAYER:
+- Profiles.
+- Permission sets.
+- Permission set groups where supported.
+- Object-level permissions.
+- Field-level security.
+- Organization-wide defaults.
+- Role hierarchy.
+- Sharing rules.
+
+==================================================
+4. DATA MODEL
+==================================================
+
+First design the complete ERD.
+
+Consider the following objects:
+
+1. Account
+   Use standard Account for customers and dealerships
+   with appropriate record types if required.
+
+2. Contact
+   Use standard Contact for customer contact details.
+
+3. Product2
+   Use standard Product for vehicle models where appropriate.
+
+4. Asset
+   Use standard Asset to represent an individual
+   purchased vehicle.
+
+5. Warranty__c
+   Represents warranty coverage.
+
+6. Warranty_Claim__c
+   Represents a submitted warranty claim.
+
+7. Claim_Inspection__c
+   Represents an inspection performed on a claim.
+
+8. Claim_Payment__c
+   Represents an approved reimbursement.
+
+Before implementing, determine the correct relationships.
+
+Avoid unnecessary duplication of standard Salesforce data.
+
+For every custom object define:
+- Label.
+- Plural label.
+- API name.
+- Record name field.
+- Auto-number format where appropriate.
+- Description.
+
+For every field define:
+- Label.
+- API name.
+- Data type.
+- Required or optional.
+- Default value.
+- Validation requirements.
+- Help text.
+
+Use consistent API naming conventions.
+
+Create a data dictionary.
+
+==================================================
+5. DEVELOPMENT RULES
+==================================================
+
+Follow these rules strictly:
+
+A. BACKEND FIRST
+
+Implement and validate the data model and Apex
+business logic before starting the frontend.
+
+B. BULKIFICATION
+
+All Apex triggers must support bulk operations.
+
+Never assume only one record will be processed.
+
+Avoid SOQL and DML operations inside loops.
+
+C. SECURITY
+
+Use secure Apex patterns.
+
+Use appropriate sharing declarations.
+
+Use WITH USER_MODE or other appropriate
+security-enforcement mechanisms where suitable.
+
+Enforce CRUD and FLS requirements.
+
+Never expose sensitive information unnecessarily.
+
+D. ERROR HANDLING
+
+Use meaningful exception handling.
+
+Avoid swallowing exceptions.
+
+Return understandable error messages to users.
+
+Use fault paths in flows where appropriate.
+
+E. REUSABILITY
+
+Avoid duplicated business logic.
+
+Use service and handler patterns.
+
+Keep controllers thin.
+
+F. GOVERNOR LIMITS
+
+Consider:
+- SOQL query limits.
+- DML limits.
+- CPU time.
+- Heap size.
+- Callout limits.
+- Synchronous and asynchronous execution.
+
+G. CODE QUALITY
+
+Use meaningful names.
+
+Write readable methods.
+
+Avoid hard-coded business thresholds.
+
+Use Custom Metadata Types or suitable configuration
+where configuration is needed.
+
+H. IDEMPOTENCY
+
+Prevent duplicate processing.
+
+Avoid unintended duplicate records.
+
+Design automation to behave safely when records
+are updated repeatedly.
+
+==================================================
+6. EPIC REQUIREMENTS
+==================================================
+
+Implement the evaluation guidelines across Epics A-I.
+
+EPIC A: DATA MODELLING (10 MARKS)
+
+- Custom and standard objects.
+- Appropriate fields and data types.
+- Auto-number fields.
+- Relationships.
+- Lookup filters where appropriate.
+- Formula fields.
+- Roll-up summary fields.
+- ERD.
+- Schema Builder configuration.
+
+EPIC B: SOLUTION CONFIGURATION (6 MARKS)
+
+- Lightning application.
+- Navigation items.
+- Record types.
+- Page layouts.
+- Lightning record pages.
+- Dynamic Forms where supported.
+- Path configuration.
+- Queues.
+- Assignment rules where applicable.
+- Data import.
+- Duplicate rules.
+- Matching rules.
+- Storage usage evidence.
+
+EPIC C: MULTI-TIER SECURITY (8 MARKS)
+
+Define appropriate business personas:
+
+1. System Administrator.
+2. Dealer Employee.
+3. Service Inspector.
+4. Warranty Manager.
+
+Implement:
+- Profiles and permission sets.
+- Object permissions.
+- Field-level security.
+- Record-level access.
+- OWD.
+- Role hierarchy.
+- Sharing rules.
+- Field history tracking.
+- Restricted access testing.
+
+Do not assume a user has permissions merely
+because a component hides a button.
+
+EPIC D: DECLARATIVE AUTOMATION (12 MARKS)
+
+Implement:
+- Validation rules.
+- Before-save flows where suitable.
+- After-save flows where suitable.
+- Screen flows.
+- Scheduled flows where justified.
+- Approval process.
+- Fault paths.
+- Bulk-safe automation.
+
+Document every automation.
+
+Avoid creating unnecessary flows.
+
+EPIC E: APEX PROGRAMMING (12 MARKS)
+
+Implement:
+- Object-oriented Apex design.
+- Interfaces or abstract classes where justified.
+- Custom Metadata Types.
+- Trigger and handler architecture.
+- Bulkified logic.
+- Recursion protection where necessary.
+- SOQL relationship queries.
+- Aggregate queries.
+- Bind variables.
+- Asynchronous Apex where justified.
+- Governor limit awareness.
+- UML class diagram.
+
+Do not introduce unnecessary abstractions
+just to demonstrate OOP.
+
+EPIC F: TESTING (6 MARKS)
+
+Implement:
+- Test data factory.
+- Positive test cases.
+- Negative test cases.
+- Boundary tests.
+- Bulk tests with 200 records.
+- System.runAs tests.
+- Assertions.
+- Exception tests.
+- Apex test coverage.
+
+Target:
+- Minimum 75% coverage for every class.
+- Minimum 85% overall coverage.
+
+Do not manipulate coverage artificially.
+
+Test actual business behaviour.
+
+EPIC G: LIGHTNING WEB COMPONENTS (6 MARKS)
+
+Develop useful LWC components:
+
+1. Warranty Claim Dashboard.
+2. Claim Registration Form.
+3. Claim Inspection Interface.
+4. Claim Status Tracker.
+
+Only implement components that serve actual
+business requirements.
+
+Each component should include:
+- HTML.
+- JavaScript.
+- CSS when necessary.
+- Apex controller where appropriate.
+- Loading states.
+- Empty states.
+- Error states.
+- Toast messages.
+- Refresh handling.
+
+Ensure responsive layouts.
+
+EPIC H: REPORTS AND ANALYTICS (5 MARKS)
+
+Create meaningful reports:
+
+- Claims by status.
+- Claims by dealer.
+- Claims by category.
+- Approved versus rejected claims.
+- Pending inspection claims.
+- Monthly claim trends.
+- Reimbursement summary.
+
+Create a management dashboard.
+
+Use appropriate charts.
+
+Explain the business question answered
+by each report.
+
+EPIC I: DOCUMENTATION AND PRESENTATION (5 MARKS)
+
+Prepare:
+- Solution design document.
+- README.
+- Architecture documentation.
+- ERD.
+- Security matrix.
+- Automation inventory.
+- Flow versus Apex decisions.
+- Test documentation.
+- GitHub repository.
+- Demo video script.
+- Technical interview questions.
+
+==================================================
+7. OPEN CODE EXECUTION WORKFLOW
+==================================================
+
+Do not implement everything in one attempt.
+
+Follow this development cycle:
+
+PHASE 1: INSPECTION
+
+Inspect the complete workspace.
+
+Check:
+- Salesforce project structure.
+- CLI availability.
+- Default org.
+- Existing metadata.
+- Existing source files.
+- Dependencies.
+- Git status.
+
+Do not overwrite existing files blindly.
+
+PHASE 2: REQUIREMENT ANALYSIS
+
+Create:
+
+docs/PROJECT_REQUIREMENTS.md
+docs/IMPLEMENTATION_PLAN.md
+docs/DATA_MODEL.md
+docs/TEST_PLAN.md
+docs/SECURITY_MATRIX.md
+docs/AUTOMATION_INVENTORY.md
+
+Document the architecture and implementation plan.
+
+PHASE 3: DATA MODEL
+
+Implement:
+- Objects.
+- Fields.
+- Relationships.
+- Validation rules.
+- Formula fields.
+- Tabs.
+
+Deploy and verify.
+
+PHASE 4: BACKEND
+
+Implement Apex classes and triggers.
+
+Write tests alongside each business module.
+
+Deploy and execute tests.
+
+PHASE 5: DECLARATIVE AUTOMATION
+
+Implement flows and approval configuration.
+
+Debug every flow.
+
+Test success and failure scenarios.
+
+PHASE 6: FRONTEND
+
+Implement LWCs.
+
+Connect them to verified Apex methods.
+
+Test actual user workflows.
+
+PHASE 7: SECURITY
+
+Configure access.
+
+Test using available users and permissions.
+
+Never claim security is verified without testing it.
+
+PHASE 8: ANALYTICS
+
+Create reports and dashboards.
+
+Verify their underlying data.
+
+PHASE 9: FINAL TESTING
+
+Run:
+- Apex tests.
+- Bulk tests.
+- Negative tests.
+- Security tests.
+- Integration tests.
+- End-to-end workflows.
+
+Fix critical issues before proceeding.
+
+PHASE 10: DEPLOYMENT
+
+Deploy to the authorized Developer Edition org.
+
+Verify deployed metadata and actual functionality.
+
+PHASE 11: DOCUMENTATION
+
+Update all documentation with actual implementation
+details, screenshots and test results.
+
+PHASE 12: GITHUB
+
+Check secrets and sensitive information.
+
+Create a clean repository.
+
+Commit and push source code.
+
+==================================================
+8. AGENT BEHAVIOUR RULES
+==================================================
+
+These rules are mandatory.
+
+1. Inspect before modifying.
+
+2. Never assume a Salesforce API name exists.
+   Verify it in the project metadata or org.
+
+3. Never invent successful test results.
+
+4. Never claim a deployment succeeded unless
+   Salesforce CLI confirms success.
+
+5. Never claim code coverage without test output.
+
+6. Never overwrite existing working code without
+   understanding its purpose.
+
+7. Never delete project files without permission.
+
+8. Never expose passwords, access tokens or secrets.
+
+9. Never commit .env files or authentication data.
+
+10. Do not use real customer personal information.
+    Use fictional test data.
+
+11. Do not create unnecessary external integrations.
+
+12. Do not generate fake screenshots.
+
+13. Do not claim an Epic is complete when its
+    actual functionality is missing.
+
+14. Maintain a checklist of completed and pending work.
+
+15. When an error occurs:
+    - Read the complete error.
+    - Identify the root cause.
+    - Explain why it occurred.
+    - Implement the smallest correct fix.
+    - Rerun the relevant tests.
+
+16. Use official Salesforce CLI commands.
+
+17. Do not deploy to production.
+
+18. Ask me before destructive actions, org-wide
+    configuration changes, or actions that cannot
+    be safely reversed.
+
+19. If a requirement is impossible in the current
+    Developer Edition org, explain the limitation
+    and propose a realistic alternative.
+
+20. Do not sacrifice working functionality to
+    mechanically satisfy an evaluation checklist.
+
+==================================================
+9. DOCUMENTATION AND SCREENSHOT REQUIREMENTS
+==================================================
+
+Maintain a documentation folder:
+
+docs/
+  PROJECT_OVERVIEW.md
+  BUSINESS_REQUIREMENTS.md
+  ARCHITECTURE.md
+  DATA_MODEL.md
+  ERD.md
+  SECURITY_MATRIX.md
+  AUTOMATION_INVENTORY.md
+  APEX_DESIGN.md
+  LWC_DESIGN.md
+  TEST_CASES.md
+  TEST_RESULTS.md
+  DEPLOYMENT_GUIDE.md
+  USER_GUIDE.md
+  DEMO_SCRIPT.md
+  DEFECT_LOG.md
+
+Create:
+
+screenshots/
+  epic-a/
+  epic-b/
+  epic-c/
+  epic-d/
+  epic-e/
+  epic-f/
+  epic-g/
+  epic-h/
+  epic-i/
+
+Only add real screenshots captured from the
+working Salesforce org.
+
+Record:
+- Screenshot number.
+- What is shown.
+- Related milestone.
+- Verification status.
+
+Keep documentation synchronized with the actual
+implementation.
+
+==================================================
+10. GITHUB REQUIREMENTS
+==================================================
+
+Prepare a professional README containing:
+
+- Project name.
+- Business problem.
+- Proposed solution.
+- Features.
+- Architecture.
+- Data model.
+- Technologies.
+- Installation instructions.
+- Salesforce authentication.
+- Deployment instructions.
+- Test instructions.
+- Screenshots.
+- Demo video link.
+- Future improvements.
+
+Use meaningful commits.
+
+Never commit credentials.
+
+Check git status before committing.
+
+==================================================
+11. DEMO VIDEO
+==================================================
+
+Prepare a demonstration script covering:
+
+1. Business problem and introduction.
+2. Application overview.
+3. Vehicle and warranty registration.
+4. Claim submission.
+5. Eligibility validation.
+6. Inspection workflow.
+7. Approval workflow.
+8. Reimbursement.
+9. Reports and dashboard.
+10. Security.
+11. Testing and debugging.
+12. Conclusion.
+
+Use actual application behaviour.
+
+Do not demonstrate features that are not implemented.
+
+==================================================
+12. FIRST TASK - DO NOT SKIP
+==================================================
+
+For now, DO NOT generate the entire application.
+
+Start by inspecting the existing workspace.
+
+Check Salesforce CLI and org connectivity.
+
+Then produce:
+
+1. Workspace inspection report.
+2. Existing project structure.
+3. Salesforce org connection status.
+4. Missing dependencies.
+5. Proposed data model.
+6. ERD in Mermaid format.
+7. Apex class architecture.
+8. Flow and approval design.
+9. LWC architecture.
+10. Security design.
+11. Implementation phases.
+12. Risks and possible Salesforce limitations.
+
+Create AGENTS.md with these project instructions
+if it does not already exist.
+
+Create a task tracking file:
+
+docs/PROJECT_PROGRESS.md
+
+For every requirement track:
+
+- Not Started.
+- In Progress.
+- Implemented.
+- Tested.
+- Verified in Salesforce.
+- Blocked.
+
+Clearly separate implementation from verification.
+
+After inspection and planning, STOP and present
+your findings.
+
+Wait for my approval before beginning
+major implementation.
+
+==================================================
+FINAL OBJECTIVE
+==================================================
+
+Deliver a reliable Salesforce Warranty Claim
+Processing System that solves a genuine business
+problem.
+
+The final result must include:
+
+- Functional Salesforce application.
+- Proper data model.
+- Apex backend.
+- Declarative automation.
+- Lightning Web Components.
+- Multi-tier security.
+- Reports and dashboards.
+- Meaningful test coverage.
+- Complete project documentation.
+- Actual screenshots.
+- GitHub repository.
+- Successful Developer Edition deployment.
+- Demo video script.
+
+Work incrementally.
+
+Think before coding.
+
+Test before claiming success.
+
+Build something that can actually be used.
+
+
+https://orgfarm-c8ed0ccbbc-dev-ed.develop.lightning.force.com/lightning/page/home
